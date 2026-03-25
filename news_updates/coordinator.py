@@ -34,6 +34,21 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
+RELEVANT_KEYWORDS = [
+    "restaurant", "food", "vegetable", "dairy",
+    "lpg", "gas", "electricity", "inflation", "supply"
+]
+
+
+def is_relevant(news: Dict[str, Any], materials: list[str]) -> bool:
+    """Return True when a news item appears materially relevant to the business."""
+    text = f"{news.get('title', '')} {news.get('snippet', '')}".lower()
+    for word in RELEVANT_KEYWORDS + list(materials or []):
+        if word and word.lower() in text:
+            return True
+    return False
+
+
 class Coordinator:
     """Orchestrate the complete analysis workflow."""
     
@@ -107,8 +122,19 @@ class Coordinator:
             # Flatten results
             all_news_articles = self._flatten_results(news_results)
             all_scheme_results = self._flatten_results(scheme_results)
+
+            # Filter news relevance before LLM analysis
+            materials = profile_dict.get("materials", [])
+            all_news_articles = [
+                article for article in all_news_articles
+                if is_relevant(article, materials)
+            ]
             
-            logger.info(f"Fetched {len(all_news_articles)} news articles, {len(all_scheme_results)} schemes")
+            logger.info(
+                "Fetched %d relevant news articles, %d schemes",
+                len(all_news_articles),
+                len(all_scheme_results),
+            )
             
             # Step 4: Analyze with LLM
             logger.info("Step 4: Analyzing news articles...")

@@ -64,8 +64,10 @@ def parse_business_description(description: str) -> BusinessProfile:
     if not location:
         raise ValueError("Could not identify business location from description")
     
-    # Extract materials
+    # Extract materials (merge heuristic + rule-based extraction)
     materials = _extract_materials(desc_lower)
+    materials.extend(extract_materials(description))
+    materials = sorted(list(set(m.strip().lower() for m in materials if m and m.strip())))
     
     # Extract goals
     goals = _extract_goals(desc_lower, description)
@@ -203,6 +205,37 @@ def _extract_materials(desc_lower: str) -> List[str]:
             materials.append(keyword)
     
     return list(set(m.lower() for m in materials if m))  # Deduplicate
+
+
+def extract_materials(text: str) -> List[str]:
+    """
+    Rule-based material extraction from free text.
+
+    Detects core operational inputs for SME businesses and returns a unique list.
+    """
+    if not text:
+        return []
+
+    lowered = text.lower()
+    keyword_patterns = {
+        "vegetables": [r"\bvegetables?\b", r"\bveggies\b"],
+        "dairy": [r"\bdairy\b"],
+        "milk": [r"\bmilk\b"],
+        "oil": [r"\boil\b"],
+        "cooking oil": [r"\bcooking\s+oil\b", r"\bedible\s+oil\b"],
+        "lpg": [r"\blpg\b"],
+        "gas": [r"\bgas\b"],
+        "electricity": [r"\belectricity\b", r"\bpower\b"],
+        "rice": [r"\brice\b"],
+        "flour": [r"\bflour\b", r"\bmaida\b", r"\batta\b"],
+    }
+
+    detected: List[str] = []
+    for material, patterns in keyword_patterns.items():
+        if any(re.search(pattern, lowered) for pattern in patterns):
+            detected.append(material)
+
+    return sorted(list(set(detected)))
 
 
 def _extract_goals(desc_lower: str, original: str) -> List[str]:
