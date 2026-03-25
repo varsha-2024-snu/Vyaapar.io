@@ -477,3 +477,34 @@
 - `app/services/intelligent_insight_service.py`
   - If scraper fails specifically due to missing location identification, service retries scraper with explicit global-location context.
   - This enables worldwide/macroeconomic news retrieval without modifying scraper internals.
+
+## Frontend Overhaul — Fintech-Style UX/UI Refresh (2026-03-26)
+
+### Scope Check (against `context.md`)
+- Limited to `frontend/` visual and interaction layer only.
+- No backend endpoint contracts, schema contracts, or data payload shapes were changed.
+- Preserved existing app flow: Login → Onboarding → Dashboard.
+
+### Deterministic vs AI Separation Check
+- Deterministic responsibilities:
+  - Component layout hierarchy, spacing, typography, responsive breakpoints, form grouping, and status-state styling.
+  - Existing transaction, obligation, and score rendering logic remains deterministic and unchanged.
+- AI responsibilities:
+  - Unchanged; AI remains only where already integrated (receipt extraction and optional intelligent insight ranking).
+
+### Updated Frontend Modules
+- `frontend/src/App.css`
+  - Replaced legacy styling with cohesive design tokens and fintech-style visual system.
+  - Improved card hierarchy, button treatments, popover readability, and dashboard section clarity.
+  - Added stronger mobile responsiveness for auth, onboarding, dashboard action rails, and grid cards.
+- `frontend/src/index.css`
+  - Refined global typography rendering and base background/theme setup.
+- `frontend/src/components/Login.jsx`
+  - Updated product copy and auth framing for cleaner first-screen UX.
+- `frontend/src/components/OnboardingForm.jsx`
+  - Restructured onboarding fields into responsive grouped sections while preserving API payload behavior.
+- `frontend/src/components/Dashboard.jsx`
+  - Updated top-level dashboard copy and button labeling for clearer user intent without altering business logic.
+
+### Validation
+- Frontend production build succeeds via `npm run build` in `frontend/`.

@@ -1175,8 +1175,9 @@ export default function Dashboard({ businessProfile, onProfileUpdate, onLogout }
       <section className="dashboard-top">
         <div className="dashboard-header-row">
           <div>
+            <p className="auth-eyebrow">Vyaapar Intelligence</p>
             <h1 className="page-title">Welcome, {businessName}</h1>
-            <p className="page-subtitle">Track transactions, liquidity and repayment events.</p>
+            <p className="page-subtitle">Operate cashflow, obligations, and forecasting from a single control center.</p>
           </div>
           <div className={`balance-card ${cashHealthClass}`}>
             <p>Total Cash Balance</p>
@@ -1255,7 +1256,7 @@ export default function Dashboard({ businessProfile, onProfileUpdate, onLogout }
               <input id="receipt_file" type="file" accept="image/*" onChange={(event) => setUploadFile(event.target.files?.[0] || null)} required />
             </div>
             <button className="btn btn-primary" type="submit" disabled={isUploading}>
-              {isUploading ? 'Analyzing receipt with AI...' : 'Upload & Save'}
+              {isUploading ? 'Analyzing receipt with AI...' : 'Analyze & Save'}
             </button>
           </form>
         ) : (

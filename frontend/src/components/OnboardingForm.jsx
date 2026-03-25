@@ -167,7 +167,7 @@ export default function OnboardingForm({ onRegistered, onBackToLogin }) {
         throw new Error(errorMessage)
       }
 
-      const savedProfile = await response.json()
+      await response.json()
 
       const authResponse = await fetch(
         `${(import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000')}/api/auth/login`,
@@ -212,182 +212,189 @@ export default function OnboardingForm({ onRegistered, onBackToLogin }) {
   return (
     <main className="auth-page">
       <section className="auth-card auth-card-wide">
-        <h1 className="auth-title">Business Onboarding</h1>
-        <p className="auth-subtitle">Create your account and configure your baseline data.</p>
+        <p className="auth-eyebrow">Vyaapar</p>
+        <h1 className="auth-title">Create your business workspace</h1>
+        <p className="auth-subtitle">
+          Set your baseline financial profile to activate insights and planning.
+        </p>
 
-      {typeof onBackToLogin === 'function' && (
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={onBackToLogin}
-        >
-          ← Back to login
-        </button>
-      )}
-
-      <form className="onboarding-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-group">
-          <label htmlFor="business_name">Business Name *</label>
-          <input
-            id="business_name"
-            name="business_name"
-            type="text"
-            required
-            value={form.business_name}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="password">Password *</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            minLength={8}
-            value={form.password}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="business_description">Business Description *</label>
-          <textarea
-            id="business_description"
-            name="business_description"
-            required
-            rows={4}
-            value={form.business_description}
-            onChange={handleChange}
-          />
-        </div>
-
-        <fieldset className="loan-fieldset">
-          <legend>Existing Loans (optional)</legend>
-
-          {form.existing_loans.map((loan, index) => (
-            <div className="loan-row" key={`loan-${index}`}>
-              <input
-                type="text"
-                placeholder="Loan name"
-                value={loan.loan_name}
-                onChange={(event) =>
-                  handleLoanChange(index, 'loan_name', event.target.value)
-                }
-                aria-label={`Loan ${index + 1} name`}
-              />
-              <input
-                type="number"
-                step="0.01"
-                min="0"
-                placeholder="Amount"
-                value={loan.loan_amount}
-                onChange={(event) =>
-                  handleLoanChange(index, 'loan_amount', event.target.value)
-                }
-                aria-label={`Loan ${index + 1} amount`}
-              />
-              <input
-                type="number"
-                step="0.01"
-                min="0"
-                placeholder="Interest rate (%)"
-                value={loan.interest_rate}
-                onChange={(event) =>
-                  handleLoanChange(index, 'interest_rate', event.target.value)
-                }
-                aria-label={`Loan ${index + 1} interest rate`}
-              />
-              <input
-                type="number"
-                min="1"
-                placeholder="Payment timeline (days)"
-                value={loan.payment_timeline_days}
-                onChange={(event) =>
-                  handleLoanChange(index, 'payment_timeline_days', event.target.value)
-                }
-                aria-label={`Loan ${index + 1} payment timeline days`}
-              />
-              <input
-                type="date"
-                value={loan.last_payment_date}
-                onChange={(event) =>
-                  handleLoanChange(index, 'last_payment_date', event.target.value)
-                }
-                aria-label={`Loan ${index + 1} last payment date`}
-              />
-              <button
-                type="button"
-                className="remove-loan-button"
-                onClick={() => removeLoanRow(index)}
-                aria-label={`Remove loan ${index + 1}`}
-              >
-                Remove
-              </button>
-            </div>
-          ))}
-
+        {typeof onBackToLogin === 'function' && (
           <button
             type="button"
-            className="btn btn-secondary"
-            onClick={addLoanRow}
+            className="btn btn-ghost"
+            onClick={onBackToLogin}
           >
-            + Add another loan
+            ← Back to login
           </button>
-        </fieldset>
+        )}
 
-        <div className="form-group">
-          <label htmlFor="current_cash_available">Current Cash Available *</label>
-          <input
-            id="current_cash_available"
-            name="current_cash_available"
-            type="number"
-            step="0.01"
-            required
-            value={form.current_cash_available}
-            onChange={handleChange}
-          />
-        </div>
+        <form className="onboarding-form" onSubmit={handleSubmit} noValidate>
+          <div className="onboarding-grid">
+            <div className="form-group">
+              <label htmlFor="business_name">Business Name *</label>
+              <input
+                id="business_name"
+                name="business_name"
+                type="text"
+                required
+                value={form.business_name}
+                onChange={handleChange}
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="future_growth_goals">Future Growth Goals *</label>
-          <textarea
-            id="future_growth_goals"
-            name="future_growth_goals"
-            required
-            rows={4}
-            value={form.future_growth_goals}
-            onChange={handleChange}
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="password">Password *</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                minLength={8}
+                value={form.password}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="aa_consent_text">
-            AA Consent Phrase (type exact: i consent)
-          </label>
-          <input
-            id="aa_consent_text"
-            name="aa_consent_text"
-            type="text"
-            placeholder="Type: i consent"
-            value={form.aa_consent_text}
-            onChange={handleChange}
-          />
-        </div>
+          <div className="form-group form-group-full">
+            <label htmlFor="business_description">Business Description *</label>
+            <textarea
+              id="business_description"
+              name="business_description"
+              required
+              rows={4}
+              value={form.business_description}
+              onChange={handleChange}
+            />
+          </div>
 
-        <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving...' : 'Save Profile'}
-        </button>
-      </form>
+          <fieldset className="loan-fieldset">
+            <legend>Existing Loans (optional)</legend>
 
-      <p
-        role="status"
-        aria-live="polite"
-        className={`status ${status.type || ''}`}
-      >
-        {status.message}
-      </p>
+            {form.existing_loans.map((loan, index) => (
+              <div className="loan-row" key={`loan-${index}`}>
+                <input
+                  type="text"
+                  placeholder="Loan name"
+                  value={loan.loan_name}
+                  onChange={(event) =>
+                    handleLoanChange(index, 'loan_name', event.target.value)
+                  }
+                  aria-label={`Loan ${index + 1} name`}
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  placeholder="Amount"
+                  value={loan.loan_amount}
+                  onChange={(event) =>
+                    handleLoanChange(index, 'loan_amount', event.target.value)
+                  }
+                  aria-label={`Loan ${index + 1} amount`}
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  placeholder="Interest rate (%)"
+                  value={loan.interest_rate}
+                  onChange={(event) =>
+                    handleLoanChange(index, 'interest_rate', event.target.value)
+                  }
+                  aria-label={`Loan ${index + 1} interest rate`}
+                />
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="Payment timeline (days)"
+                  value={loan.payment_timeline_days}
+                  onChange={(event) =>
+                    handleLoanChange(index, 'payment_timeline_days', event.target.value)
+                  }
+                  aria-label={`Loan ${index + 1} payment timeline days`}
+                />
+                <input
+                  type="date"
+                  value={loan.last_payment_date}
+                  onChange={(event) =>
+                    handleLoanChange(index, 'last_payment_date', event.target.value)
+                  }
+                  aria-label={`Loan ${index + 1} last payment date`}
+                />
+                <button
+                  type="button"
+                  className="remove-loan-button"
+                  onClick={() => removeLoanRow(index)}
+                  aria-label={`Remove loan ${index + 1}`}
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={addLoanRow}
+            >
+              + Add another loan
+            </button>
+          </fieldset>
+
+          <div className="onboarding-grid">
+            <div className="form-group">
+              <label htmlFor="current_cash_available">Current Cash Available *</label>
+              <input
+                id="current_cash_available"
+                name="current_cash_available"
+                type="number"
+                step="0.01"
+                required
+                value={form.current_cash_available}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="aa_consent_text">
+                AA Consent Phrase (type exact: i consent)
+              </label>
+              <input
+                id="aa_consent_text"
+                name="aa_consent_text"
+                type="text"
+                placeholder="Type: i consent"
+                value={form.aa_consent_text}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="form-group form-group-full">
+            <label htmlFor="future_growth_goals">Future Growth Goals *</label>
+            <textarea
+              id="future_growth_goals"
+              name="future_growth_goals"
+              required
+              rows={4}
+              value={form.future_growth_goals}
+              onChange={handleChange}
+            />
+          </div>
+
+          <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Saving...' : 'Save Profile'}
+          </button>
+        </form>
+
+        <p
+          role="status"
+          aria-live="polite"
+          className={`status ${status.type || ''}`}
+        >
+          {status.message}
+        </p>
       </section>
     </main>
   )

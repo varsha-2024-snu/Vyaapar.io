@@ -77,9 +77,10 @@ export default function Login({ onLoginSuccess, onRegisterRequest }) {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <h1 className="auth-title">Business Login</h1>
+        <p className="auth-eyebrow">Vyaapar</p>
+        <h1 className="auth-title">Sign in to your workspace</h1>
         <p className="auth-subtitle">
-        Enter your business name to open the dashboard.
+        Access liquidity planning, obligations, and transaction operations in one place.
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -90,7 +91,7 @@ export default function Login({ onLoginSuccess, onRegisterRequest }) {
               type="text"
               value={businessName}
               onChange={(event) => setBusinessName(event.target.value)}
-              placeholder="e.g., Acme Foods"
+              placeholder="e.g. Acme Foods"
               required
             />
           </div>
@@ -118,7 +119,7 @@ export default function Login({ onLoginSuccess, onRegisterRequest }) {
             className="btn btn-secondary"
             onClick={onRegisterRequest}
           >
-            New business? Register
+            Create a new account
           </button>
         )}
 
