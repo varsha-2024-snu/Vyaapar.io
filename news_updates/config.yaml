@@ -1,0 +1,107 @@
+# Business Intelligence & Opportunity Analyzer Configuration
+
+# Serper API Configuration
+serper:
+  # Trusted news and information sources
+  trusted_sources:
+    - reuters.com
+    - bloomberg.com
+    - cnbc.com
+    - financialtimes.com
+    - thehindu.com
+    - livemint.com
+    - business-standard.com
+    - bseindia.com
+    - moneycontrol.com
+    - tradingeconomics.com
+  
+  # Number of results per query
+  news_results_per_query: 5
+  search_results_per_query: 5
+  
+  # Query timeout (seconds)
+  query_timeout: 10
+  
+  # Retry configuration
+  max_retries: 3
+  retry_backoff: 2
+
+# News Analysis Configuration
+news:
+  # Fetch news for these time periods (past N days)
+  lookback_days: 7
+  
+  # Minimum news items required per category
+  min_results: 3
+  
+  # Impact severity levels
+  impact_levels:
+    - HIGH
+    - MEDIUM
+    - LOW
+
+# Government Scheme Search Configuration
+schemes:
+  # Scheme search focus areas
+  focus_areas:
+    - MSME support
+    - subsidies
+    - tax incentives
+    - supply chain support
+    - export promotion
+    - sustainability schemes
+  
+  # Preferred source domains for schemes
+  preferred_sources:
+    - ".gov.in"
+    - "msme.gov.in"
+    - "sidbi.in"
+    - "sbi.co.in"
+
+# Scheduler Configuration
+scheduler:
+  # Enable/disable background scheduler
+  enabled: true
+  
+  # Define periodic jobs
+  jobs:
+    - name: "daily_news_update"
+      trigger: "cron"
+      hour: 9              # 9 AM daily
+      minute: 0
+      timezone: "Asia/Kolkata"
+    
+    - name: "weekly_scheme_search"
+      trigger: "cron"
+      day_of_week: 0       # Monday
+      hour: 8
+      minute: 30
+      timezone: "Asia/Kolkata"
+
+# Output Configuration
+output:
+  # Store results in these formats
+  news_format: "markdown"          # news_log.md
+  schemes_format: "json"           # scheme_log.json
+  
+  # Result retention (days)
+  retention_days: 90
+  
+  # Max results to display
+  max_recent_results: 10
+
+# LLM Configuration
+llm:
+  model: "gemini-pro"
+  temperature: 0.7
+  max_tokens: 500
+  
+  # Analysis prompts are defined per analyzer module
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "analyzer.log"
+  max_file_size_mb: 10
+  backup_count: 5
