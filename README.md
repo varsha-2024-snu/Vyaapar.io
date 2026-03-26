@@ -1,4 +1,4 @@
-# Vyaapar — Smart Financial Decision Engine for Small Businesses
+# Vyaapar.io — Smart Financial Decision Engine for Small Businesses
 
 Vyaapar is a hackathon-ready financial operations workspace for MSMEs. It combines deterministic cashflow and obligation logic with AI-assisted extraction and external intelligence.
 
