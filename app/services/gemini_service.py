@@ -24,7 +24,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
-GEMINI_API_KEY = "AIzaSyDg49wYkzU7_w755rV8eNOnv35I7xnJj-E"
+GEMINI_API_KEY = ""
 GEMINI_MODEL_NAME = "gemini-flash-lite-latest"
 
 
